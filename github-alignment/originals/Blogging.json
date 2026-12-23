@@ -1,0 +1,6 @@
+{
+  "name": "Blogging",
+  "description": "description: \"A full-stack microblogging platform that allows users to create posts, interact through comments and likes, and manage profiles. Built with React and Spring Boot for a seamless, responsive experience.\"",
+  "homepage": null,
+  "default_branch": "main"
+}

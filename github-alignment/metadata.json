@@ -1,0 +1,27 @@
+{
+  "profile": {
+    "bio": "Computer science student | Seeking a mandatory software development / DevOps & cloud internship | Solo projects in React, Spring Boot, Python, Docker & AWS",
+    "blog": "https://bakwowi.dev/",
+    "location": "Regensburg, Germany"
+  },
+  "Blogging": {
+    "description": "Solo React/Spring Boot microblogging project with MariaDB, Docker, Nginx and AWS EC2 architecture; GitHub Actions builds, tests and publishes images.",
+    "homepage": "https://bakwowi.dev/#microblogging"
+  },
+  "E-Commerce": {
+    "description": "Solo React/TypeScript storefront with Supabase authentication, catalogue filtering, carts and reviews. Payments and checkout remain future work.",
+    "homepage": "https://e-com.bakwowi.dev/"
+  },
+  "revenue-lens": {
+    "description": "Solo Python/FastAPI analytics project with synthetic transaction data, a dashboard, anomaly review, four test functions and Docker support.",
+    "homepage": "https://revenue-h2y5-phi.vercel.app/"
+  },
+  "Banking-System": {
+    "description": "Solo C command-line learning project: account operations, transfers, search, sorting and binary file persistence.",
+    "homepage": "https://bakwowi.dev/#banking"
+  },
+  "Bryan-Portfolio": {
+    "description": "Portfolio for software development and DevOps/cloud internships: solo projects, contributions, architecture, evidence and contact details.",
+    "homepage": "https://bakwowi.dev/"
+  }
+}

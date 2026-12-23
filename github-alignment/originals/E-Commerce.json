@@ -1,0 +1,6 @@
+{
+  "name": "E-Commerce",
+  "description": "A full-stack e-commerce solution with React, SpringBoot and Stripe integration. Features include real-time inventory, admin dashboard, and mobile-responsive design.",
+  "homepage": "https://e-commerce-umber-chi-32.vercel.app",
+  "default_branch": "main"
+}
