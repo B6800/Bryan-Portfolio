@@ -1,15 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { ChevronDown, Download, Github, Linkedin, Mail } from "lucide-react";
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
+import { ChevronDown, Download, Github, Linkedin } from "lucide-react";
 import cvUrl from "@/Bakwowi_Bryan_Cv.pdf";
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
 import profileUrl from "@/Profpic.jpeg";
 
 const Hero = () => {
   return (
-      <section id="home" className="min-h-screen flex items-center justify-center relative hero-gradient">
+      <section id="home" className="min-h-screen pt-28 pb-20 flex items-center justify-center relative hero-gradient">
         <div className="container mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 items-center animate-fade-in">
 
@@ -27,34 +23,32 @@ const Hero = () => {
 
             {/* Text */}
             <div className="text-center md:text-left md:order-1">
-              <h1 className="text-5xl md:text-7xl font-bold mb-6 text-gradient-primary">
+              <p className="text-sm font-semibold tracking-widest uppercase text-accent mb-4">Internship portfolio · Regensburg, Germany</p>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold mb-6 text-gradient-primary">
                 Bakwowi Bryan
               </h1>
               <p className="text-xl md:text-2xl text-muted-foreground mb-4">
-                Full Stack Developer & UI/UX Designer
+                Software development · DevOps & cloud
               </p>
               <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto md:mx-0">
-                I craft beautiful, functional digital experiences that solve real problems
-                and delight users. Welcome to my creative journey.
+                Computer science student seeking an internship in software development or DevOps/cloud.
+                Explore my web applications, backend services, and containerized deployment work.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start items-center mb-12">
-                <a href="mailto:bryanbakwowi@gmail.com">
-                  <Button variant="default" size="lg" className="glow-primary">
-                    <Mail className="mr-2 h-5 w-5" />
-                    Get In Touch
+                <Button asChild variant="default" size="lg" className="glow-primary">
+                    <a href="#projects"><ChevronDown className="mr-2 h-5 w-5" />
+                    Explore projects</a>
                   </Button>
-                </a>
-                <a href={cvUrl} download="Bakwowi-Bryan-CV.pdf">
-                  <Button variant="outline" size="lg" className="transition-bounce hover:scale-105">
-                    <Download className="mr-2 h-5 w-5" />
-                    Download CV
+                <Button asChild variant="outline" size="lg" className="transition-bounce hover:scale-105">
+                    <a href={cvUrl} download="Bakwowi-Bryan-CV.pdf"><Download className="mr-2 h-5 w-5" />
+                    Download CV</a>
                   </Button>
-                </a>
               </div>
 
               <div className="flex justify-center md:justify-start space-x-6">
                 <a
+                    aria-label="Bakwowi Bryan on GitHub"
                     href="https://github.com/B6800"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -63,6 +57,7 @@ const Hero = () => {
                   <Github className="h-6 w-6" />
                 </a>
                 <a
+                    aria-label="Bakwowi Bryan on LinkedIn"
                     href="https://www.linkedin.com/in/bakwowi-bryan-77284b2b7"
                     target="_blank"
                     rel="noopener noreferrer"

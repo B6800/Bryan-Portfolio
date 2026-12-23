@@ -1,122 +1,53 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
 
-const Contact = () => {
-  return (
-    <section id="contact" className="py-20 px-6 bg-muted/20">
-      <div className="container mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gradient-primary">
-            Get In Touch
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Ready to bring your ideas to life? Let's collaborate and create something amazing together.
-          </p>
-        </div>
+import { Mail, Github, Linkedin, Download, ArrowUpRight } from "lucide-react";
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          <div className="animate-fade-in-up">
-            <h3 className="text-2xl font-bold mb-6">Let's Start a Conversation</h3>
-            <p className="text-muted-foreground mb-8">
-              I'm always excited to discuss new projects, creative ideas, or opportunities to be part of your vision. 
-              Whether you're a startup looking to build from scratch or an established company needing fresh perspectives, 
-              I'd love to hear from you.
-            </p>
+import cvUrl from "@/Bakwowi_Bryan_Cv.pdf";
 
-            <div className="space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="bg-primary/20 p-3 rounded-lg">
-                  <Mail className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <h4 className="font-semibold">Email</h4>
-                  <p className="text-muted-foreground">bryanbakwowi@gmail.com</p>
-                </div>
-              </div>
+const Contact = () => (
 
-              <div className="flex items-center gap-4">
-                <div className="bg-accent/20 p-3 rounded-lg">
-                  <Phone className="h-6 w-6 text-accent" />
-                </div>
-                <div>
-                  <h4 className="font-semibold">Phone</h4>
-                  <p className="text-muted-foreground">+49 1799 483 998</p>
-                </div>
-              </div>
+  <section id="contact" className="py-20 px-6 bg-muted/20">
 
-              <div className="flex items-center gap-4">
-                <div className="bg-primary/20 p-3 rounded-lg">
-                  <MapPin className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <h4 className="font-semibold">Location</h4>
-                  <p className="text-muted-foreground">Regensburg, GE</p>
-                </div>
-              </div>
-            </div>
+    <div className="container mx-auto grid lg:grid-cols-2 gap-10">
 
+      <div>
 
-          </div>
+        <p className="text-accent text-sm uppercase tracking-widest font-semibold mb-4">For recruiters & engineering teams</p>
 
-          <Card className="card-gradient border-border animate-fade-in-up">
-            <CardHeader>
-              <CardTitle>Send me a message</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="firstName" className="block text-sm font-medium mb-2">
-                    First Name
-                  </label>
-                  <Input id="firstName" placeholder="John" />
-                </div>
-                <div>
-                  <label htmlFor="lastName" className="block text-sm font-medium mb-2">
-                    Last Name
-                  </label>
-                  <Input id="lastName" placeholder="Doe" />
-                </div>
-              </div>
+        <h2 className="text-3xl md:text-5xl font-bold mb-6">Let’s discuss your internship.</h2>
 
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium mb-2">
-                  Email Address
-                </label>
-                <Input id="email" type="email" placeholder="john.doe@example.com" />
-              </div>
+        <p className="text-lg text-muted-foreground max-w-xl">I’m interested in software development and DevOps/cloud roles where I can contribute to applications and their delivery. This is a mandatory internship as part of my studies. Based in Regensburg, Germany; willing to relocate, with a flexible start date.</p>
 
-              <div>
-                <label htmlFor="subject" className="block text-sm font-medium mb-2">
-                  Subject
-                </label>
-                <Input id="subject" placeholder="Project Inquiry" />
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium mb-2">
-                  Message
-                </label>
-                <Textarea 
-                  id="message" 
-                  placeholder="Tell me about your project..."
-                  className="min-h-[120px]"
-                />
-              </div>
-
-              <Button className="w-full glow-primary">
-                <Send className="mr-2 h-4 w-4" />
-                Send Message
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
       </div>
-    </section>
-  );
-};
+
+      <div className="card-gradient border border-border rounded-xl p-6 sm:p-8">
+
+        <p className="text-sm text-muted-foreground mb-5">Working languages: English C2 (fluent), German B1 (professional working proficiency), French C2 (fluent), as listed in my CV.</p>
+        <h3 className="text-xl font-semibold mb-3">Start a conversation</h3>
+
+        <p className="text-muted-foreground mb-6">Share the role, team, location, and expected start date or duration so we can discuss a fit.</p>
+
+        <a className="flex items-center gap-3 text-accent underline underline-offset-4 break-all mb-2" href="mailto:bryanbakwowi@gmail.com?subject=Software%20development%20%2F%20DevOps%20internship"><Mail className="h-5 w-5 shrink-0" />bryanbakwowi@gmail.com<ArrowUpRight className="h-4 w-4 shrink-0" /></a>
+
+        <p className="text-sm text-muted-foreground mb-6">Opens your email app.</p>
+
+        <div className="flex flex-wrap gap-3">
+
+          <Button asChild variant="outline"><a href={cvUrl} download="Bakwowi-Bryan-CV.pdf"><Download />Download CV</a></Button>
+
+          <Button asChild variant="outline"><a href="https://github.com/B6800" target="_blank" rel="noopener noreferrer"><Github />GitHub</a></Button>
+
+          <Button asChild variant="outline"><a href="https://www.linkedin.com/in/bakwowi-bryan-77284b2b7" target="_blank" rel="noopener noreferrer"><Linkedin />LinkedIn</a></Button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+);
 
 export default Contact;
- {/* ADD */}
+

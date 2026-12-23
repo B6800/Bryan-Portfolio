@@ -1,173 +1,183 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
 import { Button } from "@/components/ui/button";
+
 import { Badge } from "@/components/ui/badge";
+
 import { ExternalLink, Github } from "lucide-react";
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
+
 import ecommerceImg from "@/assets/project-ecommerce.jpg";
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
+
 import microbloggingImg from "@/assets/Microblogging.png";
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
+
 import bankingImg from "@/assets/project-banking-dashboard.png";
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
+
 import revenueLensImg from "@/assets/project-revenue-lens.png";
 
-const Projects = () => {
-  const projects = [
-    {
-      rank: 1,
-      title: "E-Commerce Platform",
-      description: "A responsive React e-commerce application with Supabase data services, Stripe integration, and an admin-focused shopping experience.",
-      image: ecommerceImg,
-      technologies: ["React", "TypeScript", "Supabase", "Stripe", "Tailwind CSS"],
-      liveUrl: "https://e-com.bakwowi.dev/",
-      githubUrl: "https://github.com/B6800/E-Commerce",
-      featured: true
-    },
-    {
-      rank: 4,
-      title: "Banking System",
-      description: "A C-based banking application for account management, transfers, balance sorting, and persistent file-based data storage.",
-      image: bankingImg,
-      technologies: ["C", "File I/O", "Data Persistence", "Algorithms"],
-      liveUrl: null,
-      demoLabel: "No live demo",
-      githubUrl: "https://github.com/B6800/Banking-System",
-      featured: true
-    },
-    {
-      rank: 3,
-      title: "Microblogging Platform",
-      description: "Completed full-stack platform for posts, comments, likes, and profiles, with Docker, GitHub Actions CI/CD, AWS EC2, Nginx, and MariaDB deployment architecture.",
-      image: microbloggingImg,
-      technologies: ["React", "Spring Boot", "MariaDB", "Docker", "GitHub Actions", "AWS EC2", "Nginx"],
-      liveUrl: null,
-      demoLabel: "Deployment paused",
-      githubUrl: "https://github.com/B6800/Blogging",
-      featured: true
-    },
-    {
-      rank: 2,
-      title: "Revenue Lens",
-      description: "A retail intelligence dashboard that turns transaction data into revenue insights, product performance metrics, customer retention signals, and anomaly review queues.",
-      image: revenueLensImg,
-      technologies: ["Python", "FastAPI", "pandas", "scikit-learn", "Vercel"],
-      liveUrl: "https://revenue-h2y5-phi.vercel.app/",
-      githubUrl: "https://github.com/B6800/revenue-lens",
-      featured: true
-    },
-  ];
+// Solo ownership and CV contributions confirmed by the author. Architecture describes implementation, not inferred motivations.
 
-  return (
-    <section id="projects" className="py-20 px-6 bg-muted/20">
-      <div className="container mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gradient-primary">
-            Featured Projects
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            A showcase of my recent work, demonstrating various technologies and design approaches
-            to solve different challenges.
-          </p>
-        </div>
+const projects = [
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {[...projects].sort((a, b) => a.rank - b.rank).map((project, index) => (
-            <Card 
-              key={index} 
-              className={`card-gradient border-border transition-smooth hover:glow-primary animate-fade-in-up group ${
-                project.featured ? 'md:col-span-2 lg:col-span-1' : ''
-              }`}
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="relative overflow-hidden rounded-t-lg">
-                <img 
-                  src={project.image} 
-                  alt={project.title}
-                  className="w-full h-48 object-cover transition-smooth group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-smooth" />
-              </div>
-              
-              <CardHeader>
-                <div className="flex items-start justify-between">
-                  <div>
-                    <CardTitle className="text-xl mb-2 group-hover:text-primary transition-smooth">
-                      {project.title}
-                    </CardTitle>
-                    <CardDescription className="text-muted-foreground">
-                      {project.description}
-                    </CardDescription>
-                  </div>
-                  {project.featured && (
-                    <Badge variant="secondary" className="text-xs">
-                      Featured
-                    </Badge>
-                  )}
-                </div>
-              </CardHeader>
-              
-              <CardContent>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.technologies.map((tech, techIndex) => (
-                    <Badge key={techIndex} variant="outline" className="text-xs">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
+  {
 
-                <div className="flex gap-3">
-                  {project.liveUrl && project.liveUrl !== "#" ? (
-                      <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1"
-                      >
-                        <Button size="sm" variant="default" className="w-full">
-                          <ExternalLink className="mr-2 h-4 w-4" />
-                          Live Demo
-                        </Button>
-                      </a>
-                  ) : (
-                      <Button size="sm" variant="default" className="flex-1" disabled>
-                        <ExternalLink className="mr-2 h-4 w-4" />
-                        {project.demoLabel ?? "Live demo unavailable"}
-                      </Button>
-                  )}
+    id: "microblogging", title: "Microblogging Platform", area: "DevOps & cloud", image: microbloggingImg,
+    contribution: "I designed the REST application for posts, comments, likes, and profiles across React, Spring Boot, and MariaDB. I set up Maven verification, Docker image publication, Nginx reverse proxying, and HTTPS for the EC2 deployment.",
 
-                  {project.githubUrl && project.githubUrl !== "#" && (
-                      <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1"
-                      >
-                        <Button size="sm" variant="outline" className="w-full">
-                          <Github className="mr-2 h-4 w-4" />
-                          Code
-                        </Button>
-                      </a>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
 
-        <div className="text-center mt-12">
-          <a href="https://github.com/B6800?tab=repositories" target="_blank" rel="noopener noreferrer">
-            <Button variant="outline" size="lg" className="transition-bounce hover:scale-105">
-              View All Projects
-            </Button>
-          </a>
-        </div>
+    problem: "Deliver a web application with a repeatable path from source code to a cloud deployment.",
+
+    scope: "React frontend, Spring Boot backend, MariaDB, and a documented container deployment on AWS EC2.",
+
+    decision: "Nginx serves the frontend and routes /api to the backend through one public entry point. GitHub Actions builds and verifies the backend, builds the frontend, and publishes Docker images. EC2 deployment is documented separately.",
+
+    evidence: "Five backend test classes are present. The workflow defines Maven verification and Docker image publication. Live deployment is paused; successful runs and uptime remain unverified.",
+
+    technologies: ["Java", "Spring Boot", "React", "Docker", "GitHub Actions", "AWS EC2", "Nginx", "MariaDB"],
+
+    githubUrl: "https://github.com/B6800/Blogging", liveUrl: null, status: "Deployment paused",
+
+    evidenceUrl: "https://github.com/B6800/Blogging#readme", evidenceLabel: "Architecture & deployment"
+
+  },
+
+  {
+
+    id: "ecommerce", title: "E-Commerce Platform", area: "Full-stack development", image: ecommerceImg,
+    contribution: "I developed the responsive React/TypeScript storefront, reusable components, authentication, and product and inventory data integration with Supabase. I used modular interface design, ESLint, and Git to maintain the application.",
+
+
+    problem: "Let shoppers find products, maintain a cart, and share product reviews through one responsive interface.",
+
+    scope: "Catalogue search and filters, Supabase authentication, user-specific carts, and review management.",
+
+    decision: "React and TypeScript structure the client; Supabase supplies PostgreSQL and authentication. Feature hooks and contexts separate data access from shared client state.",
+
+    evidence: "Source and demo are available for reviewing the browsing and account flows. Checkout, payment processing, and admin workflows are future work.",
+
+    technologies: ["React", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
+
+    githubUrl: "https://github.com/B6800/E-Commerce", liveUrl: "https://e-com.bakwowi.dev/", status: "Demo available",
+
+    evidenceUrl: "https://github.com/B6800/E-Commerce#readme", evidenceLabel: "Features & current scope"
+
+  },
+
+  {
+
+    id: "revenue-lens", title: "Revenue Lens", area: "Python backend & analytics", image: revenueLensImg,
+    contribution: "I built the FastAPI service and browser dashboard, implemented transaction validation and revenue, product, and customer metrics, and added the Isolation Forest review queue, REST documentation, Docker support, and four automated tests.",
+
+
+    problem: "Turn transaction records into revenue, product, and customer metrics that can be inspected through an API and dashboard.",
+
+    scope: "Data validation, analytics services, FastAPI endpoints, a Streamlit dashboard, and an anomaly review queue using synthetic demo data.",
+
+    decision: "A shared analytics service supports both API and dashboard views. Isolation Forest flags unusual records for human review; it does not establish fraud.",
+
+    evidence: "Four test functions cover analytics output, anomaly fields, health, and overview responses. Docker setup and synthetic demo data are included; test pass status has not been independently checked. No customer impact or model accuracy result is claimed.",
+
+    technologies: ["Python", "FastAPI", "pandas", "scikit-learn", "Streamlit", "Docker"],
+
+    githubUrl: "https://github.com/B6800/revenue-lens", liveUrl: "https://revenue-h2y5-phi.vercel.app/", status: "Demo available",
+
+    evidenceUrl: "https://github.com/B6800/revenue-lens#readme", evidenceLabel: "API, tests & demo data"
+
+  },
+
+  {
+
+    id: "banking", title: "Banking System", area: "Programming fundamentals", image: bankingImg,
+    contribution: "I implemented account creation, deposits, withdrawals, transfers, editing, deletion, search, and balance sorting, with persistent storage using C file operations and structured data handling.",
+
+
+    problem: "Practice account operations and retain account records between runs in a command-line application.",
+
+    scope: "C application for account creation, deposits, withdrawals, transfers, and balance sorting.",
+
+    decision: "Account structs and binary file I/O keep the exercise self-contained without a database. This is a learning project using floating-point balances, not a production banking service.",
+
+    evidence: "Source includes save/load functions for account persistence. No production use or financial correctness validation is claimed.",
+
+    technologies: ["C", "Structs", "File I/O", "Algorithms"],
+
+    githubUrl: "https://github.com/B6800/Banking-System", liveUrl: null, status: "Command-line project",
+
+    evidenceUrl: "https://github.com/B6800/Banking-System", evidenceLabel: "Inspect implementation"
+
+  }
+
+];
+
+const Projects = () => (
+
+  <section id="projects" className="py-20 px-6 bg-muted/20">
+
+    <div className="container mx-auto">
+
+      <div className="max-w-3xl mb-12">
+
+        <p className="text-sm font-semibold text-accent uppercase tracking-widest mb-3">Selected engineering work</p>
+
+        <h2 className="text-3xl md:text-5xl font-bold mb-5">Problems, implementation, evidence.</h2>
+
+        <p className="text-lg text-muted-foreground">Four solo projects spanning application development and cloud delivery. Each case study separates my contribution, the implementation, and linked technical evidence.</p>
+
       </div>
-    </section>
-  );
-};
+
+      <div className="grid lg:grid-cols-2 gap-8">
+
+        {projects.map((project) => (
+
+          <Card id={project.id} key={project.id} className="card-gradient border-border flex flex-col min-w-0 overflow-hidden">
+
+            <img src={project.image} alt={project.id === "banking" ? "" : `${project.title} project preview`} loading="lazy" width="800" height="450" className="w-full aspect-video object-cover object-top" />
+
+            <CardHeader>
+              {project.id === "banking" && <p className="text-xs text-muted-foreground">Illustrative image · application runs in the terminal</p>}
+
+              <div className="flex flex-wrap gap-2 justify-between items-center mb-3"><span className="text-sm text-accent">{project.area}</span><Badge variant="secondary">{project.status}</Badge></div>
+
+              <CardTitle className="text-2xl">{project.title}</CardTitle>
+              <p className="text-sm font-medium text-accent pt-2">Solo project</p>
+
+            </CardHeader>
+
+            <CardContent className="flex flex-col flex-1 gap-5">
+
+              <dl className="space-y-4 text-sm leading-relaxed">
+
+                {[["Problem", project.problem], ["My contribution", project.contribution], ["Documented implementation", project.scope], ["Architecture & tools", project.decision], ["Results & limits", project.evidence]].map(([label, value]) => (
+
+                  <div key={label}><dt className="font-semibold mb-1">{label}</dt><dd className="text-muted-foreground">{value}</dd></div>
+
+                ))}
+
+              </dl>
+
+              <a href={project.evidenceUrl} target="_blank" rel="noopener noreferrer" className="text-accent text-sm underline underline-offset-4">{project.evidenceLabel}<span className="sr-only"> for {project.title} (opens in a new tab)</span></a>
+
+              <div className="flex flex-wrap gap-2">{project.technologies.map(tech => <Badge key={tech} variant="outline">{tech}</Badge>)}</div>
+
+              <div className="flex flex-wrap gap-3 mt-auto pt-2">
+
+                <Button asChild variant="outline" size="sm"><a href={project.githubUrl} target="_blank" rel="noopener noreferrer"><Github />Source code<span className="sr-only"> for {project.title}</span></a></Button>
+
+                {project.liveUrl && <Button asChild size="sm"><a href={project.liveUrl} target="_blank" rel="noopener noreferrer"><ExternalLink />Open demo<span className="sr-only"> for {project.title}</span></a></Button>}
+
+              </div>
+
+            </CardContent>
+
+          </Card>
+
+        ))}
+
+      </div>
+
+    </div>
+
+  </section>
+
+);
 
 export default Projects;

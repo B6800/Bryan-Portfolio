@@ -8,17 +8,20 @@ import Contact from "@/components/Contact";
 const Index = () => {
   return (
     <div className="min-h-screen">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navigation />
+      <main id="main-content">
       <Hero />
-      <About />
       <Projects />
+      <About />
       <Skills />
       <Contact />
+      </main>
       
       <footer className="py-8 px-6 border-t border-border bg-muted/10">
         <div className="container mx-auto text-center">
           <p className="text-muted-foreground">
-            © 2025 Bakwowi Bryan.
+            © {new Date().getFullYear()} Bakwowi Bryan.
           </p>
 
         </div>
@@ -28,4 +31,3 @@ const Index = () => {
 };
 
 export default Index;
-//

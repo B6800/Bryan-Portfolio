@@ -61,6 +61,9 @@ const Navigation = () => {
             variant="ghost"
             size="sm"
             className="md:hidden"
+            aria-label={isMobileMenuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -69,7 +72,7 @@ const Navigation = () => {
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-border card-gradient">
+          <div id="mobile-navigation" className="md:hidden py-4 border-t border-border card-gradient">
             <div className="flex flex-col space-y-4">
               {navItems.map((item) => (
                 <button
@@ -80,8 +83,8 @@ const Navigation = () => {
                   {item.name}
                 </button>
               ))}
-              <Button variant="default" size="sm" className="glow-primary w-fit">
-                Hire Me
+              <Button onClick={() => scrollToSection("#contact")} variant="default" size="sm" className="glow-primary w-fit">
+                Discuss an internship
               </Button>
             </div>
           </div>
@@ -92,4 +95,4 @@ const Navigation = () => {
 };
 
 export default Navigation;
- {/* ADD */}
+ 
