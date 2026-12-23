@@ -2,7 +2,11 @@
 
 A responsive portfolio application that presents my background, technical skills, and selected software projects in one focused experience.
 
-[View the live portfolio](https://portfolio1-rouge-nine.vercel.app) | [GitHub profile](https://github.com/B6800) | [LinkedIn](https://www.linkedin.com/in/bakwowi-bryan-77284b2b7)
+[View the live portfolio](https://bakwowi.dev/) | [GitHub profile](https://github.com/B6800) | [LinkedIn](https://www.linkedin.com/in/bakwowi-bryan-77284b2b7)
+
+## Application focus
+
+My portfolio targets mandatory internships in software development and DevOps/cloud. All four selected projects are solo work, presented through problems, my contribution, implementation, and linked evidence. Skill percentages are replaced with project examples. AWS course completions are distinguished from exam certification.
 
 ## Project overview
 
